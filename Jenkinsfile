@@ -11,7 +11,7 @@ environment {
 stages {
     stage('Checkout') {
         steps {
-            echo 'Source code is retrieved from GitHub by Jenkins SCM.'
+            checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[credentialsId: 'pipeline', url: 'https://github.com/kishorechikkala-2884/clone.git']])
         }
     }
 
